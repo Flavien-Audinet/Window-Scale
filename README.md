@@ -1,4 +1,4 @@
-# 🎮 **Window Ratio Lock**
+# 🎮 **Window Scale**
 *Un script AutoHotkey pour verrouiller, redimensionner et confiner la souris dans les fenêtres de jeux/applications en 1080p → 2160p.*
 
 ---
