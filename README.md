@@ -39,7 +39,7 @@ Pensé pour les **joueurs et les écrans ultra-larges** :
 ## 🚀 Installation
 
 1. Installe **[AutoHotkey v1.1](https://www.autohotkey.com/download/)** (la v2 n'est pas compatible avec ce script).
-2. Télécharge `Window Scale.ahk` depuis la [dernière release](../../releases/latest).
+2. Télécharge `Window-Scale-v2.0.ahk` depuis la [dernière release](../../releases/latest) (ou `Window Scale.ahk` dans le dépôt).
 3. **Clic droit › Exécuter en tant qu'administrateur** — obligatoire : Windows réserve le confinement du curseur (`ClipCursor`) aux programmes élevés quand le jeu l'est.
 
 Les raccourcis se changent en haut du script :
