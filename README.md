@@ -1,152 +1,107 @@
-# 🎮 **Window Scale**
-*Un script AutoHotkey pour verrouiller, redimensionner et confiner la souris dans les fenêtres de jeux/applications en 1080p → 2160p.*
+<div align="center">
+
+# 🖥️ Window Scale
+
+**Force n'importe quelle fenêtre en 16:9, 21:9 ou 32:9 sur un écran 4K, et garde la souris là où elle doit être.**
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
+![AutoHotkey](https://img.shields.io/badge/AutoHotkey-v1.1-334455?logo=autohotkey)
+![Version](https://img.shields.io/badge/version-2.0-2ea44f)
+
+</div>
 
 ---
 
----
+## ✨ Ce que fait Window Scale
 
-## 📋 **Description**
-Ce script est conçu pour les **gamers et les utilisateurs multi-écrans** qui veulent :
-✅ **Forcer un ratio d'écran** (16:9, 21:9, **32:9**) sur leurs applications ou jeux.
-✅ **Éviter les clics accidentels** sur la barre des tâches grâce à une **bordure de 40px**.
-✅ **Confinement de la souris** dans la fenêtre du jeu pour une immersion totale.
-✅ **Redimensionnement automatique** en 4K (2160p) avec centrage parfait.
+Pensé pour les **joueurs et les écrans ultra-larges** :
 
----
+- 📐 **Ratio forcé** : la fenêtre verrouillée est redimensionnée et centrée en **2160 px de haut** au ratio choisi — 16:9 (3840×2160), 21:9 (5120×2160) ou 32:9 (7680×2160).
+- 🪟 **Fenêtré sans bordure** : transforme une fenêtre classique en plein écran « borderless ».
+- 🖱️ **Bordure de 40 px** : la souris ne peut plus descendre sur la barre des tâches (fini les clics accidentels en jeu).
+- 🔒 **Confinement** : la souris reste dans la fenêtre du jeu, même sur plusieurs écrans.
+- ↩️ **Restauration complète** : à la sortie, chaque fenêtre retrouve son style, sa position et sa taille d'origine.
 
----
+### Raccourcis
 
-## 📥 **📌 Installation et Prérequis**
-
-### 1️⃣ **Télécharger AutoHotkey (Obligatoire)**
-→ **[Télécharger AutoHotkey v1.1+](https://www.autohotkey.com/download/)**
-*(Le script ne fonctionnera pas sans AutoHotkey installé.)*
-
----
-
-### 2️⃣ **Télécharger le Script**
-→ **[Télécharger Window Scale.ahk](https://github.com/Flavien-Audinet/Window-Ratio-Lock/blob/main/Window%20Scale.ahk)**
-
----
-### 3️⃣ **Exécuter le Script**
-- **Fais un clic droit** sur `Window Scale.ahk`.
-- Sélectionne **"Exécuter en tant qu'administrateur"** *(**OBLIGATOIRE** pour que `ClipCursor` fonctionne correctement)*.
+| Raccourci | Action |
+|---|---|
+| `Ctrl` `Alt` `L` | verrouiller / déverrouiller la fenêtre sous le curseur |
+| `Ctrl` `Alt` `R` | ratio suivant (16:9 → 21:9 → 32:9) |
+| `Ctrl` `Alt` `P` | activer / désactiver le redimensionnement automatique |
+| `Ctrl` `Alt` `F` | forcer le mode fenêtré sans bordure |
+| `Ctrl` `Alt` `B` | bordure de 40 px en bas de l'écran |
+| `Ctrl` `Alt` `C` | confinement de la souris dans la fenêtre |
+| `Ctrl` `Alt` `Q` | quitter et tout restaurer |
 
 ---
 
----
----
+## 🚀 Installation
 
-## 🎯 **📌 Fonctionnalités Détaillées**
+1. Installe **[AutoHotkey v1.1](https://www.autohotkey.com/download/)** (la v2 n'est pas compatible avec ce script).
+2. Télécharge `Window Scale.ahk` depuis la [dernière release](../../releases/latest).
+3. **Clic droit › Exécuter en tant qu'administrateur** — obligatoire : Windows réserve le confinement du curseur (`ClipCursor`) aux programmes élevés quand le jeu l'est.
 
----
-
-### 🔹 **1. Redimensionnement Automatique en 4K**
-Le script **redimensionne automatiquement** une fenêtre en **2160p** (4K) selon le **ratio sélectionné** :
-- **16:9** : 1920x1080 → **3840x2160**
-- **21:9** : 2560x1080 → **5120x2160**
-- **32:9** : 3840x1080 → **7680x2160** *(**NOUVEAU dans la v2.0**)*
-
-**Fonctionnement :**
-1. Appuie sur **`Ctrl+Alt+L`** pour **verrouiller la fenêtre active** (celle sous ton curseur).
-2. Le script **redimensionne et centre** la fenêtre selon le ratio actuel.
-3. Si tu changes de ratio (**`Ctrl+Alt+R`**), la fenêtre est **automatiquement redimensionnée et recentrée**.
-
-**Exemple :**
-- Si tu as un jeu en **1920x1080 (16:9)**, il sera **étiré en 3840x2160** et centré sur ton écran 4K.
-
----
-
-### 🔹 **2. Gestion de la Souris *(NOUVEAU dans la v2.0)*
-Deux **nouveaux modes** pour contrôler la souris et éviter les interférences avec la barre des tâches ou le bureau :
-   **Mode**               | **Raccourci** | **Description**                                                                                     |
- |------------------------|---------------|-----------------------------------------------------------------------------------------------------|
- | **Bordure de 40px**    | `Ctrl+Alt+B`  | Empêche la souris de **descendre dans les 40 derniers pixels** de l'écran (pour éviter de cliquer sur la barre des tâches). |
- | **Confinement**        | `Ctrl+Alt+C`  | **Bloque la souris dans la fenêtre** du jeu/application (elle ne peut plus sortir).                   |
-
-**💡 Fonctionnement combiné :**
-- Si tu actives **les deux modes en même temps**, la souris sera :
-  - **Confinée à la fenêtre** (comme avec le mode Confinement seul).
-  - **ET ne pourra pas descendre dans les 40 derniers pixels** de l'écran (même si elle est dans la fenêtre).
-  - *Exemple : Si ta fenêtre fait 5120x2160 (21:9), la souris sera bloquée dans cette fenêtre, mais ne pourra pas aller en dessous de 2120px (2160 - 40).*
-
----
-
-### 🔹 **3. Autres Fonctionnalités Utiles**
- | **Fonction**               | **Raccourci**       | **Description**                                                                                     |
- |----------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
- | **Mode fenêtré forcé**     | `Ctrl+Alt+F`        | Force la fenêtre en mode **borderless** (sans bordures, comme un plein écran sans barre des tâches). |
- | **Verrouiller/Déverrouiller** | `Ctrl+Alt+L`    | Verrouille la fenêtre sous ton curseur pour l'appliquer le script. Déverrouille pour revenir à la normale. |
- | **Changer de ratio**        | `Ctrl+Alt+R`        | Passe au **ratio suivant** (16:9 → 21:9 → 32:9 → 16:9...).                                       |
- | **Activer/Désactiver**      | `Ctrl+Alt+P`        | Active ou désactive le **mode principal** (redimensionnement automatique).                       |
- | **Quitter le script**       | `Ctrl+Alt+Q`        | Ferme le script et restaure les fenêtres à leur état d'origine.                                   |
-
----
-
----
----
-
-## 🔄 **📌 Changements par rapport à l'Ancienne Version**
-
-### ✅ **Nouveautés Majeures**
- | **Fonctionnalité**               | **Ancienne Version** | **Nouvelle Version** | **Impact** |
- |----------------------------------|----------------------|----------------------|------------|
- | **Ratios supportés**             | 16:9, 21:9          | **16:9, 21:9, 32:9** | Support des écrans ultra-larges (ex: 7680x2160). |
- | **Gestion de la souris**         | ❌ Aucune           | ✅ **Bordure + Confinement** | Évite les clics accidentels et bloque la souris dans la fenêtre. |
- | **Raccourcis**                    | 5 raccourcis         | **7 raccourcis** (+ `B` et `C`) | Contrôle plus fin. |
- | **Intervalle de vérification**   | 300ms               | **1ms** (timer ultra-rapide) | Réactivité instantanée. |
- | **Mode administrateur**          | Optionnel           | **Obligatoire** | Garantit que `ClipCursor` fonctionne. |
- | **Restauration des fenêtres**    | Basique             | **Sauvegarde complète** (style, position, taille) | Retour à la normale garanti. |
-
----
-
-### ⚡ **Améliorations Techniques**
-1. **Timer ultra-rapide (1ms)** :
-   - Le script vérifie et réapplique `ClipCursor` **toutes les 1ms** pour éviter que le jeu ou Windows ne réinitialise la position de la souris.
-
-2. **Utilisation de `ClipCursor`** :
-   - Méthode plus **propre et stable** que `MouseMove` (qui peut faire kick sur certains jeux).
-   - **Compatibilité optimisée** avec les jeux en plein écran.
-
-3. **Combinaison des modes** :
-   - La **bordure** et le **confinement** peuvent être **activés en même temps** sans conflit.
-   - Si les deux sont activés, la souris est **confinée à la fenêtre ET ne peut pas descendre dans les 40 derniers pixels**.
-
-4. **Messages ToolTip simplifiés** :
-   - Moins intrusifs et plus clairs (ex: "Bordure: ON (40px)" au lieu d'un long message).
-
----
-
-### 📉 **Suppressions**
-- **Messages détaillés** dans les ToolTip (remplacés par des notifications courtes).
-
----
-
----
----
-
-## ⚠️ **📌 Bugs Connus et Solutions**
- | **Bug** | **Cause** | **Solution** |
- |---------|-----------|--------------|
- | **La souris sort de la fenêtre après un changement de mode (bordure/confinement).** | Le jeu a capturé la souris avant que `ClipCursor` ne soit réappliqué. | Réactive le mode (`Ctrl+Alt+B` ou `Ctrl+Alt+C`) pour forcer la réapplication de `ClipCursor`. |
- | **Le confinement ne fonctionne pas avec mon jeu.** | Certains jeux (ex: avec **Easy Anti-Cheat** ou **BattlEye**) bloquent `ClipCursor`. | Désactive le confinement (`Ctrl+Alt+C`) ou passe en **mode fenêtré**. |
- | **Le script ne redimensionne pas la fenêtre.** | Aucune fenêtre n'est verrouillée. | Appuie sur **`Ctrl+Alt+L`** pour verrouiller une fenêtre. |
- | **Erreur "Admin requis".** | `ClipCursor` nécessite des **droits administrateur**. | **Exécute le script en tant qu'administrateur** (clic droit → Exécuter en tant qu'administrateur). |
- | **Le jeu me kick ou plante quand j'active le script.** | Certains anti-cheat (ex: **EAC, BattlEye**) détectent `ClipCursor` comme une intrusion. | Désactive le **confinement** (`Ctrl+Alt+C`) ou utilise le script **uniquement en mode fenêtré**. |
- | **La bordure et le confinement ne fonctionnent pas ensemble.** | Problème résolu dans cette version : les deux modes sont **100% compatibles**. | Vérifie que tu as bien la **dernière version** du script. Si le problème persiste, redémarre le script. |
- | **La fenêtre n'est pas centrée correctement.** | Le script utilise les coordonnées de l'écran principal. | Vérifie que ton **écran principal** est bien configuré dans Windows (Paramètres → Système → Affichage). |
-
----
-
----
----
-
-## 🔧 **📌 Personnalisation du Script**
-
----
-
-### 🔹 **Changer les Raccourcis Clavier**
-Pour modifier les raccourcis, édite les variables en **haut du script** :
+Les raccourcis se changent en haut du script :
 ```ahk
-; Exemple pour changer le raccourci de la bordure en "Ctrl+Alt+X"
-raccourciBasculerBarre := "^!x"  ; (au lieu de "^!b")
+raccourciBasculerBarre := "^!x"   ; Ctrl+Alt+X au lieu de Ctrl+Alt+B
+```
+
+---
+
+## ⚙️ Comment ça marche
+
+```mermaid
+flowchart LR
+    K["Raccourci clavier"] --> L["Fenêtre verrouillée<br/>(style, position et taille sauvegardés)"]
+    L --> R["Redimensionnement<br/>ratio × 2160 px, centré"]
+    L --> B["Style sans bordure<br/>(WinSet Style)"]
+    T["Minuterie 1 ms"] --> C{"modes actifs ?"}
+    C -- "bordure" --> RB["rectangle = écran − 40 px en bas"]
+    C -- "confinement" --> RF["rectangle = fenêtre"]
+    C -- "les deux" --> RI["intersection des deux"]
+    RB & RF & RI --> CC["ClipCursor (API Win32)"]
+```
+
+La minuterie réapplique `ClipCursor` toutes les millisecondes, car beaucoup de jeux réinitialisent la zone du curseur en permanence. Cette méthode est plus stable que de déplacer la souris (`MouseMove`), qui provoque des saccades.
+
+---
+
+## 🗂️ Organisation des fichiers
+
+```
+Window-Scale/
+├── Window Scale.ahk   le script complet (configuration en tête de fichier)
+└── README.md
+```
+
+---
+
+## 💻 Compatibilité
+
+| | |
+|---|---|
+| **Système** | Windows 10 et 11 |
+| **AutoHotkey** | v1.1 (pas la v2) |
+| **Écran** | conçu pour du 2160 px de haut (4K, 5K2K, 32:9 « dual 4K ») |
+| **Jeux** | mode fenêtré ou sans bordure ; certains anti-triche (Easy Anti-Cheat, BattlEye) bloquent `ClipCursor` |
+
+### Problèmes connus
+
+| Symptôme | Solution |
+|---|---|
+| La souris sort de la fenêtre après un changement de mode | réappuyer sur `Ctrl+Alt+B` ou `Ctrl+Alt+C` |
+| Le confinement ne marche pas dans un jeu | anti-triche : désactiver le confinement ou jouer en fenêtré |
+| La fenêtre n'est pas centrée | vérifier l'écran principal dans Paramètres › Système › Affichage |
+
+---
+
+## 🧭 Historique et suite
+
+- **v2.0** : ratio 32:9, bordure et confinement de la souris (combinables), minuterie 1 ms, restauration complète des fenêtres.
+- **v1.0** : ratios 16:9 et 21:9, redimensionnement et fenêtré sans bordure.
+- [ ] Prochaine étape : choix de la hauteur cible (1440 p, 1080 p) et du moniteur.
+
+---
+
+<div align="center"><sub>AutoHotkey · API Win32 · pour les écrans ultra-larges</sub></div>
